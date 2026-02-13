@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croevo AI | Real-time Performance</title>
+
+    <!-- Fonts: Inter / Plus Jakarta Sans via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Design System -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header>
+            <h1 class="text-gradient">Croevo AI</h1>
+            <div class="subtitle">System Status: <span style="color: var(--status-success);">● Online</span>
+                &nbsp;|&nbsp; Global Latency Optimization Active</div>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-grid">
+
+            <!-- KPI CARDS -->
+            <section class="kpi-section">
+
+                <!-- LATENCY -->
+                <article class="card">
+                    <div class="card-header">
+                        <span class="metric-label">Avg. Latency</span>
+                        <div class="icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-value-wrapper">
+                        <span class="metric-value" id="val-latency">--</span>
+                        <span class="metric-unit">ms</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-badge">
+                            <div class="status-dot"></div>
+                            REAL-TIME
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACCURACY -->
+                <article class="card">
+                    <div class="card-header">
+                        <span class="metric-label">Model Accuracy</span>
+                        <div class="icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-value-wrapper">
+                        <span class="metric-value" id="val-accuracy">--</span>
+                        <span class="metric-unit">%</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-badge"
+                            style="--status-success: #6366f1; --status-success-bg: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.2);">
+                            <div class="status-dot" style="animation-duration: 3s;"></div>
+                            VALIDATED
+                        </div>
+                    </div>
+                </article>
+
+                <!-- TOKENS -->
+                <article class="card">
+                    <div class="card-header">
+                        <span class="metric-label">Total Tokens</span>
+                        <div class="icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="metric-value-wrapper">
+                        <span class="metric-value" id="val-tokens">--</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="status-badge"
+                            style="--status-success: #ec4899; --status-success-bg: rgba(236,72,153,0.1); border-color: rgba(236,72,153,0.2);">
+                            <div class="status-dot"></div>
+                            STREAMING
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- FEED PANEL -->
+            <section class="feed-section">
+                <div class="feed-header">
+                    <div class="feed-title">Live Inference Feed</div>
+                    <div class="feed-live-indicator">
+                        <div class="blink"></div>
+                        LIVE MONITOR
+                    </div>
+                </div>
+
+                <div class="feed-content">
+                    <!-- Column Headers -->
+                    <div class="feed-table-header">
+                        <div>Time</div>
+                        <div>Latency</div>
+                        <div>Accuracy</div>
+                        <div>Tokens Processed</div>
+                    </div>
+
+                    <!-- Dynamic List -->
+                    <div id="feed-list" class="feed-list">
+                        <!-- Javascript will populate this -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Logic -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
